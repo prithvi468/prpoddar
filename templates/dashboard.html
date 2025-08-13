@@ -1,0 +1,33 @@
+<!doctype html>
+<title>OCPP Log Analysis</title>
+<head>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="mt-5">OCPP Log Analysis</h1>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% else %}
+      <div>
+        {{ table_html | safe }}
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-md-12">
+          {{ plots['message_counts'] | safe }}
+        </div>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-md-12">
+          {{ plots['messages_over_time'] | safe }}
+        </div>
+      </div>
+    {% endif %}
+
+    <a href="/" class="btn btn-primary mt-3">Upload another file</a>
+  </div>
+</body>
+</html>
